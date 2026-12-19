@@ -1,6 +1,7 @@
 import Job from "../models/Job.js"
 import User from "../models/User.js"
 import { ChatGroq } from "@langchain/groq";
+import { getGroqModel } from "../configs/groq.js";
 import { SystemMessage, HumanMessage } from "@langchain/core/messages";
 import { analyzeJobLocally } from "../utils/localJobAnalyzer.js"
 
@@ -224,7 +225,7 @@ export const analyzeJobMatch = async (req, res) => {
       try {
         const model = new ChatGroq({
           apiKey: process.env.GROQ_API_KEY,
-          model: "llama-3.3-70b-versatile",
+          model: getGroqModel(),
           responseFormat: { type: "json_object" }
         });
         const prompt = `
@@ -305,7 +306,7 @@ export const generateCoverLetter = async (req, res) => {
 
     const model = new ChatGroq({
       apiKey: process.env.GROQ_API_KEY,
-      model: "llama-3.3-70b-versatile"
+      model: getGroqModel()
     });
 
     const prompt = `

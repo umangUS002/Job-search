@@ -1,4 +1,5 @@
 import { ChatGroq } from "@langchain/groq";
+import { getGroqModel } from "../configs/groq.js";
 import { SystemMessage, HumanMessage } from "@langchain/core/messages";
 import { StateGraph } from "@langchain/langgraph";
 
@@ -6,7 +7,7 @@ import { StateGraph } from "@langchain/langgraph";
 const getLLM = (apiKey) => {
   return new ChatGroq({
     apiKey: apiKey || process.env.GROQ_API_KEY,
-    model: "llama-3.3-70b-versatile",
+    model: getGroqModel(),
   });
 };
 
@@ -72,7 +73,7 @@ Based on the job requirements, the candidate's background, and what has already 
 const compileReportNode = async (state) => {
   const model = new ChatGroq({
     apiKey: state.apiKey || process.env.GROQ_API_KEY,
-    model: "llama-3.3-70b-versatile",
+    model: getGroqModel(),
     responseFormat: { type: "json_object" }
   });
 

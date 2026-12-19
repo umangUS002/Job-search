@@ -5,6 +5,7 @@ import Job from "../models/Job.js";
 import fs from 'fs';
 import pdfParse from 'pdf-parse';
 import { ChatGroq } from "@langchain/groq";
+import { getGroqModel } from "../configs/groq.js";
 import { SystemMessage, HumanMessage } from "@langchain/core/messages";
 import { parseResumeLocally } from '../utils/localResumeParser.js';
 
@@ -114,7 +115,7 @@ export const updateUserResume = async(req, res) => {
                 try {
                     const model = new ChatGroq({
                         apiKey: process.env.GROQ_API_KEY,
-                        model: "llama-3.3-70b-versatile",
+                        model: getGroqModel(),
                         responseFormat: { type: "json_object" }
                     });
                     const response = await model.invoke([
